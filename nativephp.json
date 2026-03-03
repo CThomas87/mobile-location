@@ -1,0 +1,192 @@
+{
+    "name": "nativephp/mobile-location",
+    "version": "1.0.0",
+    "description": "Foreground-first GPS navigation and geofence plugin for NativePHP Mobile (Android + iOS)",
+    "namespace": "Navigation",
+    "keywords": [
+        "nativephp",
+        "location",
+        "navigation",
+        "geofence",
+        "android",
+        "ios"
+    ],
+    "category": "location",
+    "license": "MIT",
+    "pricing": {
+        "type": "free"
+    },
+    "author": {
+        "name": "NativePHP Plugins Workspace",
+        "email": "support@nativephp.com",
+        "url": "https://nativephp.com"
+    },
+    "homepage": "https://nativephp.com",
+    "repository": "https://github.com/NativePHP/NativePHP-Plugins",
+    "platforms": [
+        "android",
+        "ios"
+    ],
+    "bridge_functions": [
+        {
+            "name": "Navigation.StartSession",
+            "android": "com.nativephp.plugins.mobile_location.LocationFunctions.StartSession",
+            "ios": "LocationFunctions.StartSession",
+            "android_params": [
+                "activity"
+            ],
+            "description": "Start continuous navigation tracking session"
+        },
+        {
+            "name": "Navigation.StopSession",
+            "android": "com.nativephp.plugins.mobile_location.LocationFunctions.StopSession",
+            "ios": "LocationFunctions.StopSession",
+            "android_params": [
+                "activity"
+            ],
+            "description": "Stop active navigation tracking session"
+        },
+        {
+            "name": "Navigation.GetStatus",
+            "android": "com.nativephp.plugins.mobile_location.LocationFunctions.GetStatus",
+            "ios": "LocationFunctions.GetStatus",
+            "android_params": [
+                "activity"
+            ],
+            "description": "Get location permission/provider/session status"
+        },
+        {
+            "name": "Navigation.UpsertGeofences",
+            "android": "com.nativephp.plugins.mobile_location.LocationFunctions.UpsertGeofences",
+            "ios": "LocationFunctions.UpsertGeofences",
+            "android_params": [
+                "activity"
+            ],
+            "description": "Add or update geofence records in local dataset"
+        },
+        {
+            "name": "Navigation.ClearGeofences",
+            "android": "com.nativephp.plugins.mobile_location.LocationFunctions.ClearGeofences",
+            "ios": "LocationFunctions.ClearGeofences",
+            "android_params": [
+                "activity"
+            ],
+            "description": "Remove geofences by id/group or clear all geofences"
+        },
+        {
+            "name": "Navigation.SetTrackingProfile",
+            "android": "com.nativephp.plugins.mobile_location.LocationFunctions.SetTrackingProfile",
+            "ios": "LocationFunctions.SetTrackingProfile",
+            "android_params": [
+                "activity"
+            ],
+            "description": "Switch location update profile (eco, balanced, navigation)"
+        }
+    ],
+    "android": {
+        "min_version": 26,
+        "permissions": [
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.ACCESS_COARSE_LOCATION"
+        ],
+        "repositories": [],
+        "dependencies": {
+            "implementation": [
+                "com.google.android.gms:play-services-location:21.3.0"
+            ]
+        },
+        "activities": [],
+        "services": [],
+        "receivers": [],
+        "providers": []
+    },
+    "ios": {
+        "min_version": "16.0",
+        "permissions": [],
+        "repositories": [],
+        "dependencies": {
+            "swift_packages": [],
+            "pods": []
+        },
+        "info_plist": {
+            "NSLocationWhenInUseUsageDescription": "This app uses your location for navigation and geofence alerts"
+        },
+        "background_modes": []
+    },
+    "assets": {
+        "android": {},
+        "ios": {}
+    },
+    "secrets": {
+        "MOBILE_LOCATION_ENABLE_BACKGROUND_WORKERS": {
+            "description": "Enable background worker support for navigation session continuity",
+            "required": false
+        },
+        "MOBILE_LOCATION_ENABLE_SCHEDULED_TASKS": {
+            "description": "Enable scheduled location/geofence maintenance tasks",
+            "required": false
+        },
+        "MOBILE_LOCATION_REFRESH_INTERVAL_MINUTES": {
+            "description": "Background maintenance interval in minutes (minimum 15)",
+            "required": false
+        },
+        "MOBILE_LOCATION_DEFAULT_PROFILE": {
+            "description": "Default tracking profile (eco, balanced, navigation)",
+            "required": false
+        },
+        "MOBILE_LOCATION_ACTIVE_OS_GEOFENCE_WINDOW_SIZE": {
+            "description": "Active OS geofence parity window size (hard capped to 20)",
+            "required": false
+        },
+        "MOBILE_LOCATION_DEFAULT_PROVIDER": {
+            "description": "Default online provider (google, mapbox, here, tomtom)",
+            "required": false
+        },
+        "MOBILE_LOCATION_SPEED_LIMIT_UNIT": {
+            "description": "Preferred speed limit unit for provider calls (KPH or MPH)",
+            "required": false
+        },
+        "MOBILE_LOCATION_GOOGLE_API_KEY": {
+            "description": "Google Maps Platform API key",
+            "required": false
+        },
+        "MOBILE_LOCATION_MAPBOX_ACCESS_TOKEN": {
+            "description": "Mapbox access token",
+            "required": false
+        },
+        "MOBILE_LOCATION_HERE_API_KEY": {
+            "description": "HERE API key",
+            "required": false
+        },
+        "MOBILE_LOCATION_TOMTOM_API_KEY": {
+            "description": "TomTom API key",
+            "required": false
+        },
+        "MOBILE_LOCATION_MAPBOX_PROFILE": {
+            "description": "Mapbox routing profile (for example mapbox/driving-traffic)",
+            "required": false
+        },
+        "MOBILE_LOCATION_HERE_TRANSPORT_MODE": {
+            "description": "HERE transport mode (for example car)",
+            "required": false
+        },
+        "MOBILE_LOCATION_TOMTOM_TRAVEL_MODE": {
+            "description": "TomTom travel mode (for example car)",
+            "required": false
+        }
+    },
+    "events": [
+        "Native\\Mobile\\Events\\Location\\PositionUpdated",
+        "Native\\Mobile\\Events\\Location\\GeofenceEntered",
+        "Native\\Mobile\\Events\\Location\\GeofenceExited",
+        "Native\\Mobile\\Events\\Location\\GeofenceInside",
+        "Native\\Mobile\\Events\\Location\\ProviderStatusChanged",
+        "Native\\Mobile\\Events\\Location\\GeofenceDatasetUpdated",
+        "Native\\Mobile\\Events\\Location\\RouteUpdated",
+        "Native\\Mobile\\Events\\Location\\RoadSnapped",
+        "Native\\Mobile\\Events\\Location\\SpeedLimitObserved",
+        "Native\\Mobile\\Events\\Location\\SpeedLimitExceeded"
+    ],
+    "service_provider": "Nativephp\\MobileLocation\\LocationServiceProvider",
+    "hooks": {}
+}
